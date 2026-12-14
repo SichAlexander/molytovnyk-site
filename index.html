@@ -4,51 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Молитовник</title>
+<title>Молитовник — щоденна молитва УГКЦ</title>
+<meta name="description" content="Божественна Літургія, Псалтир, молитви й церковний календар УГКЦ в одному застосунку. Без інтернету, без реклами, без облікового запису.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
+  @font-face {
+    font-family: "Cormorant Garamond";
+    src: url("assets/cormorant-garamond-500.woff") format("woff");
+    font-weight: 500 700;
+    font-display: swap;
+  }
   :root {
-    color-scheme: light dark;
-    --bg: #fdfaf3;
-    --fg: #1f1a14;
-    --muted: #6b5e4a;
-    --accent: #8a6d3b;
-    --link: #6b4f1f;
+    --ink: #2A1E14;
+    --ink-soft: #4A3A2A;
+    --paper: #F4ECDD;
+    --card: #FBF6EC;
+    --band: #EADFCB;
+    --violet: #3B2366;
+    --violet-text: #E9DDFB;
+    --gold: #F2C766;
+    --gold-text: #8A5A12;
+    --link: #6B4410;
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15110a;
-      --fg: #f0e8d4;
-      --muted: #b9a986;
-      --accent: #d4b06a;
-      --link: #e6c47a;
-    }
-  }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
-    font-size: 17px;
-    line-height: 1.55;
-    padding: 60px 20px;
-    min-height: 100vh;
-  }
-  .wrap { max-width: 560px; margin: 0 auto; text-align: center; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: var(--accent); }
-  p { color: var(--muted); margin: 8px 0 24px; }
-  ul { list-style: none; padding: 0; margin: 32px 0 0; }
-  li { margin: 10px 0; }
-  a { color: var(--link); text-underline-offset: 2px; font-size: 18px; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  a { color: var(--link); }
+  a:hover { color: #3E2708; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  header { background: var(--violet); color: #F6EFFF; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #F6EFFF; text-decoration: none; font-family: var(--display); font-size: 26px; font-weight: 600; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .menu { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
+  .menu a { color: var(--violet-text); padding: 10px 0; }
+
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 48px; padding-bottom: 96px; }
+  .hero-text { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .eyebrow { margin: 0; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(48px, 7vw, 76px); line-height: 1.02; color: #FFF8E8; }
+  .lead { margin: 0; font-size: 20px; line-height: 1.6; color: var(--violet-text); max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; }
+  .btn:hover { color: var(--ink); background: #F6D486; }
+  .actions .plain { min-height: 52px; display: inline-flex; align-items: center; color: #F6EFFF; font-size: 17px; }
+  .hero-shot { flex: 1 1 260px; max-width: 300px; margin: 0 auto; }
+  .shot { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; display: block; box-shadow: 0 18px 40px rgba(42, 30, 20, .18); }
+
+  section { padding-top: 80px; padding-bottom: 80px; }
+  h2 { margin: 0 0 16px; font-family: var(--display); font-size: 48px; font-weight: 600; line-height: 1.1; }
+  .intro { margin: 0 0 48px; font-size: 19px; line-height: 1.65; max-width: 720px; color: var(--ink-soft); }
+  h3 { margin: 0; font-size: 21px; font-weight: 600; }
+  p { margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: var(--card); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .card p, .feature p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px; }
+  .feature h3 { margin-bottom: 8px; font-size: 19px; color: var(--link); }
+
+  .shots-band { background: var(--band); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  figcaption { text-align: center; font-size: 15px; color: var(--ink-soft); }
+
+  .plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .step { background: var(--card); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .step .when { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+  .step p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+  .step.now { background: var(--violet); color: #F6EFFF; }
+  .step.now .when { color: var(--gold); }
+  .step.now p { color: var(--violet-text); }
+
+  footer { background: var(--ink); color: var(--band); }
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-top: 48px; padding-bottom: 48px; font-size: 16px; }
+  .foot .name { font-family: var(--display); font-size: 24px; color: #FFF8E8; }
+  .foot .links { display: flex; flex-wrap: wrap; gap: 24px; }
+  .foot a { color: var(--gold); }
+  .foot a:hover { color: #F6D486; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Молитовник</h1>
-  <p>Електронна молитовна книга Української Греко-Католицької Церкви.</p>
-  <ul>
-    <li><a href="privacy/">Політика конфіденційності</a></li>
-  </ul>
-  <p style="margin-top:40px">Oros Team · <a href="mailto:oros.molytovnyk@gmail.com">oros.molytovnyk@gmail.com</a></p>
-</div>
+<header>
+  <nav class="wrap" aria-label="Головне меню">
+    <a class="brand" href="#top"><img src="assets/icon-128.png" alt="">Молитовник</a>
+    <div class="menu">
+      <a href="#features">Можливості</a>
+      <a href="#plan">Що далі</a>
+      <a href="privacy/">Конфіденційність</a>
+    </div>
+  </nav>
+  <div id="top" class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Українська Греко-Католицька Церква</p>
+      <h1>Щоденна молитва — завжди з вами</h1>
+      <p class="lead">Божественна Літургія, Псалтир, молитви й церковний календар в одному спокійному застосунку. Працює без інтернету, без реклами й без облікового запису.</p>
+      <div class="actions">
+        <a class="btn" href="#plan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
+          Google Play — незабаром
+        </a>
+        <a class="plain" href="privacy/">Як ми ставимося до ваших даних</a>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img class="shot" src="assets/home-light.webp" width="540" height="960" alt="Головний екран: привітання, свіча і вечірня молитва">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="idea-h" style="padding-top: 96px; padding-bottom: 32px">
+    <h2 id="idea-h">Головна ідея</h2>
+    <p class="intro">Молитовне правило має бути під рукою щодня — удома, в дорозі, у храмі. Молитовник сам підбирає тексти на сьогоднішній день за церковним календарем, тож вам лишається тільки молитися.</p>
+    <div class="grid">
+      <div class="card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="5"/></svg>
+        <h3>Без інтернету</h3>
+        <p>Уся Літургія, Псалтир, молитви й календар зберігаються в телефоні.</p>
+      </div>
+      <div class="card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+        <h3>Без реклами й реєстрації</h3>
+        <p>Нічого не треба створювати чи вводити. Ми не збираємо ваших даних.</p>
+      </div>
+      <div class="card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <h3>Тексти на кожен день</h3>
+        <p>Змінні частини Літургії, свята й пости — за церковним календарем.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap" aria-labelledby="feat-h">
+    <h2 id="feat-h" style="margin-bottom: 40px">Що всередині</h2>
+    <div class="features">
+      <div class="feature"><h3>Божественна Літургія</h3><p>Чин церковнослов'янською або українською, зі змінними частинами свята; читання — українською.</p></div>
+      <div class="feature"><h3>Псалтир</h3><p>Усі 20 кафизм, поділені на «Слави», по вірші в рядок.</p></div>
+      <div class="feature"><h3>Молитви</h3><p>Ранкові, вечірні й щоденні, Канон, Акафіст, панахида, пісні.</p></div>
+      <div class="feature"><h3>Церковний календар</h3><p>Свята, пости й колір облачення на кожен день, пошук за датою.</p></div>
+      <div class="feature"><h3>Головна на сьогодні</h3><p>Святий дня, молитва дня, Слово дня і найближчі свята.</p></div>
+      <div class="feature"><h3>Нагадування</h3><p>Тиха підказка помолитися — у час, який ви оберете.</p></div>
+      <div class="feature"><h3>Віджет «Слово дня»</h3><p>Вірш дня прямо на головному екрані телефона.</p></div>
+      <div class="feature"><h3>Оформлення</h3><p>Світла й темна тема, чотири кольори, зручний розмір тексту, планшети.</p></div>
+    </div>
+  </section>
+
+  <div class="shots-band" role="region" aria-label="Знімки екрана">
+    <div class="wrap shots" style="padding-top: 80px; padding-bottom: 80px">
+      <figure><img class="shot" src="assets/liturgy.webp" width="540" height="960" loading="lazy" alt="Читання Літургії"><figcaption>Літургія</figcaption></figure>
+      <figure><img class="shot" src="assets/psalter.webp" width="540" height="960" loading="lazy" alt="Кафизма Псалтиря"><figcaption>Псалтир</figcaption></figure>
+      <figure><img class="shot" src="assets/prayers.webp" width="540" height="960" loading="lazy" alt="Щоденні молитви"><figcaption>Молитви</figcaption></figure>
+      <figure><img class="shot" src="assets/home-dark.webp" width="540" height="960" loading="lazy" alt="Головний екран у темній темі"><figcaption>Темна тема</figcaption></figure>
+    </div>
+  </div>
+
+  <section id="plan" class="wrap" aria-labelledby="plan-h" style="padding-top: 96px; padding-bottom: 96px">
+    <h2 id="plan-h">Що далі</h2>
+    <p class="intro">Ми випускаємо Молитовник поступово, щоб кожен крок був вивірений. Дати орієнтовні.</p>
+    <ol class="plan">
+      <li class="step now">
+        <span class="when">Грудень 2026 · зараз</span>
+        <h3>Перший випуск</h3>
+        <p>Молитовник у Google Play для першої групи тестувальників.</p>
+      </li>
+      <li class="step">
+        <span class="when">Кінець грудня</span>
+        <h3>День ангела</h3>
+        <p>Ваш святий покровитель і нагадування про іменини.</p>
+      </li>
+      <li class="step">
+        <span class="when">Початок 2027</span>
+        <h3>Відкрито для всіх</h3>
+        <p>Після закритого тестування — публічний випуск у Google Play.</p>
+      </li>
+      <li class="step">
+        <span class="when">Згодом</span>
+        <h3>У планах</h3>
+        <p>Версія для iPhone, парафії та молитовна спільнота.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="name">Молитовник · Oros Team</span>
+    <div class="links">
+      <a href="mailto:oros.molytovnyk@gmail.com">oros.molytovnyk@gmail.com</a>
+      <a href="privacy/">Політика конфіденційності</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
