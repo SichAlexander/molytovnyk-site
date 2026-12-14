@@ -7,6 +7,17 @@
 <title>Молитовник — щоденна молитва УГКЦ</title>
 <meta name="description" content="Божественна Літургія, Псалтир, молитви й церковний календар УГКЦ в одному застосунку. Без інтернету, без реклами, без облікового запису.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Молитовник">
+<meta property="og:title" content="Молитовник — щоденна молитва УГКЦ">
+<meta property="og:description" content="Літургія, Псалтир, молитви й церковний календар. Без інтернету, без реклами, без облікового запису.">
+<meta property="og:url" content="https://sichalexander.github.io/molytovnyk-site/">
+<meta property="og:image" content="https://sichalexander.github.io/molytovnyk-site/assets/og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Молитовник — щоденна молитва УГКЦ">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   @font-face {
     font-family: "Cormorant Garamond";
@@ -52,6 +63,12 @@
   .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; }
   .btn:hover { color: var(--ink); background: #F6D486; }
   .actions .plain { min-height: 52px; display: inline-flex; align-items: center; color: #F6EFFF; font-size: 17px; }
+  .status { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--violet-text); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .testers { margin-top: 24px; background: var(--violet); color: #F6EFFF; border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .testers h3 { font-family: var(--display); font-size: 34px; font-weight: 600; color: #FFF8E8; margin-bottom: 8px; }
+  .testers p { font-size: 17px; line-height: 1.6; color: var(--violet-text); max-width: 600px; }
+  @media (max-width: 600px) { .testers { padding: 28px 24px; } .testers h3 { font-size: 28px; } }
   .hero-shot { flex: 1 1 260px; max-width: 300px; margin: 0 auto; }
   .shot { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; display: block; box-shadow: 0 18px 40px rgba(42, 30, 20, .18); }
 
@@ -103,12 +120,10 @@
       <h1>Щоденна молитва — завжди з вами</h1>
       <p class="lead">Божественна Літургія, Псалтир, молитви й церковний календар в одному спокійному застосунку. Працює без інтернету, без реклами й без облікового запису.</p>
       <div class="actions">
-        <a class="btn" href="#plan">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
-          Google Play — незабаром
-        </a>
+        <a class="btn" href="#testers">Стати тестувальником</a>
         <a class="plain" href="privacy/">Як ми ставимося до ваших даних</a>
       </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Скоро в Google Play для Android</p>
     </div>
     <div class="hero-shot">
       <img class="shot" src="assets/home-light.webp" width="540" height="960" alt="Головний екран: привітання, свіча і вечірня молитва">
@@ -129,7 +144,7 @@
       <div class="card">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
         <h3>Без реклами й реєстрації</h3>
-        <p>Нічого не треба створювати чи вводити. Ми не збираємо ваших даних.</p>
+        <p>Нічого не треба створювати чи вводити. Нагадування, налаштування й прогрес читання залишаються в телефоні.</p>
       </div>
       <div class="card">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -169,7 +184,7 @@
       <li class="step now">
         <span class="when">Грудень 2026 · зараз</span>
         <h3>Перший випуск</h3>
-        <p>Молитовник у Google Play для першої групи тестувальників.</p>
+        <p>Молитовник у Google Play для першої групи тестувальників. <a href="#testers" style="color: var(--gold)">Долучайтеся</a>.</p>
       </li>
       <li class="step">
         <span class="when">Кінець грудня</span>
@@ -187,6 +202,13 @@
         <p>Версія для iPhone, парафії та молитовна спільнота.</p>
       </li>
     </ol>
+    <div id="testers" class="testers">
+      <div>
+        <h3>Допоможіть випустити Молитовник</h3>
+        <p>Щоб відкрити застосунок для всіх, Google Play просить щонайменше 12 тестувальників упродовж 14 днів. Потрібен телефон на Android і обліковий запис Google. Напишіть нам, і ми надішлемо запрошення.</p>
+      </div>
+      <a class="btn" href="mailto:oros.molytovnyk@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B5%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%82%D0%B8%20%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA">Написати нам</a>
+    </div>
   </section>
 </main>
 
