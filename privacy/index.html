@@ -83,94 +83,134 @@
 </head>
 <body>
 <div class="wrap">
-
 <h1>Політика конфіденційності — Молитовник</h1>
-<p class="meta">Дата проєкту: 2026-05-09</p>
-
-<div class="draft">
-  <strong>Чернетка для розгляду духовенством та юридичним фахівцем.</strong>
-  Деякі контактні дані ще не заповнені — позначені <span class="placeholder">[у дужках]</span>. Текст буде оновлено після клерикальної та юридичної рецензії.
-</div>
-
-<h2>1. Хто ми</h2>
-<p>Застосунок <strong>«Молитовник»</strong> — це електронна молитовна книга Української Греко-Католицької Церкви для щоденного молитовного правила, Божественної Літургії, Псалтиря та особистих молитов. Адміністратор застосунку: <span class="placeholder">[вказати парафію/єпархію після рішення про хостинг]</span>.</p>
-
-<h2>2. Які дані ми збираємо</h2>
-<p>Молитовник побудований за принципом <strong>«офлайн-перш-за-все»</strong> і <strong>«мінімум даних»</strong>.</p>
-
+<p class="meta">Редакція: 2026-12-14 · <a href="#en">English version below</a></p>
+<h2 id="uk-1">1. Хто ми</h2>
+<p>Застосунок <strong>«Молитовник»</strong> — це електронна молитовна книга Української Греко-Католицької Церкви для щоденного молитовного правила, Божественної Літургії та Псалтиря. Застосунок розробляє й підтримує команда <strong>Oros Team</strong>.</p>
+<h2 id="uk-2">2. Які дані ми збираємо</h2>
+<p>Молитовник побудований за принципом <strong>«офлайн-перш-за-все»</strong> і <strong>«мінімум даних»</strong>. У застосунку немає облікових записів, входу, парафій чи спільнот: усе, що ви молитеся, читаєте й налаштовуєте, залишається на вашому телефоні.</p>
 <h3>2.1. Локально на пристрої (не покидає телефон)</h3>
 <ul>
-  <li>Налаштування інтерфейсу: тема, режим «Дитячий», розмір тексту, обрана палітра.</li>
-  <li>Прогрес молитовного правила: чи помічено ранкову/вечірню молитву виконаною, серії днів (стрики).</li>
-  <li>Особисті інтенції молитви, якщо ви їх додаєте.</li>
-  <li>Прогрес читання Псалтиря (кафизми).</li>
+  <li>Налаштування інтерфейсу: світла/темна тема, обрана кольорова тема (Стандарт, Троянда, Лука, Небо), розмір тексту.</li>
   <li>Локальні нагадування про молитву (час нагадувань).</li>
+  <li>Локальний прогрес читання (наприклад, Псалтиря).</li>
+  <li>Функція «День ангела» (коли її ввімкнено): ім'я, яке ви самі вкажете, обраний святий-покровитель і дати ваших днів ангела. Вони потрібні лише для того, щоб показати вашого святого й нагадати про день ангела на цьому телефоні.</li>
+  <li>Випадково згенерований локальний ідентифікатор пристрою; він залишається на телефоні й нікуди не надсилається.</li>
+  <li>Картки «Поділитися» з молитвою чи текстом дня: зображення створюється на телефоні й передається лише тому застосунку, який ви самі оберете у системному меню «Поділитися».</li>
 </ul>
-<p>Ці дані зберігаються лише на вашому пристрої. Ми їх не бачимо, не передаємо й не маємо доступу.</p>
-
-<h3>2.2. У хмарі (опціонально, лише за вашою згодою або дією)</h3>
-<p>Деякі функції потребують підключення до сервера, щоб працювати:</p>
-<ul>
-  <li><strong>Спільнота / парафія</strong>: якщо ви приєднуєтеся до парафії в розділі «Спільнота», ваш <em>анонімний ідентифікатор користувача</em> (Firebase Anonymous Auth — без імені, телефону чи email за замовчуванням) та <em>обрана парафія</em> зберігаються в Firebase Firestore, щоб ви бачили події вашої спільноти.</li>
-  <li><strong>Підписки на події</strong>: коли ви підписуєтеся на конкретну подію вашої парафії, у Firestore зберігається запис підписки (анонімний ідентифікатор + ідентифікатор події + ваші налаштування сповіщень). Запис видаляється, коли ви відписуєтеся або виходите з парафії.</li>
-  <li><strong>Push-сповіщення (Firebase Cloud Messaging)</strong>: для доставки сповіщень ваш пристрій підписується безпосередньо у сервісі Google FCM на «теми» (<code>events/{eventId}</code>, <code>parish/{parishId}</code> тощо). <strong>Токен пристрою FCM керується Google і не зберігається на нашому боці</strong> — ми не маємо до нього доступу. При відписці чи виході з парафії підписку на тему знімає Google FCM SDK. Якщо ви видаляєте застосунок, Google FCM автоматично анулює неактивний токен (~270 днів) — це політика Google, а не наша.</li>
-  <li><strong>Виправлення тексту літургії</strong>: якщо ви надсилаєте виправлення через функцію «Запропонувати виправлення», застосунок відкриває або поштовий клієнт (для надсилання редактору-священнику), або сторінку GitHub для створення задачі — на ваш вибір. У випадку GitHub-каналу ваші дані обробляються згідно з <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">політикою GitHub</a>. У жодному випадку застосунок не передає ці дані самостійно — лише підготовлює чернетку у вибраному вами каналі.</li>
-</ul>
-
+<p>Ці дані зберігаються на вашому пристрої. Застосунок їх нікуди не надсилає; ми їх не бачимо й не маємо до них доступу.</p>
+<p><strong>Резервне копіювання Android.</strong> Якщо на вашому телефоні ввімкнено резервне копіювання Google, система Android може зберегти копію цих локальних даних у <strong>вашому власному</strong> обліковому записі Google і відновити її на новому телефоні. Це робить Android за налаштуваннями вашого телефону; ми й Firebase цих копій не отримуємо й доступу до них не маємо. Вимкнути копіювання можна в налаштуваннях Android.</p>
+<h3>2.2. Завжди, коли застосунок має інтернет: налаштування застосунку (Firebase Remote Config)</h3>
+<p>Під час запуску і щоразу, коли ви повертаєтеся до застосунку (не частіше ніж раз на годину), застосунок звертається до сервісу <strong>Firebase Remote Config</strong> (Google), щоб дізнатися, чи потрібне оновлення застосунку і які функції увімкнені. Для цього сервіс присвоює застосунку <strong>ідентифікатор установки Firebase</strong> (Firebase installation ID) і отримує звичайні технічні відомості запиту: версію застосунку, версію Android, мову, часовий пояс і країну (код країни) пристрою, IP-адресу. Код країни — єдине відоме нам «приблизне місцезнаходження»; точного місцезнаходження (GPS) застосунок не запитує. Цей ідентифікатор не містить вашого імені, телефону чи email і не пов'язаний з жодним обліковим записом. Він потрібен лише для роботи функцій застосунку. Якщо інтернету немає, застосунок працює з вбудованими значеннями.</p>
+<p>Мережеві функції, які могли б надсилати щось більше (вхід, парафія, спільнота, push-сповіщення), у цій версії <strong>вимкнені</strong> й нічого не надсилають.</p>
 <h3>2.3. Чого ми <strong>не</strong> збираємо</h3>
 <ul>
-  <li>Імені, прізвища, дати народження, адреси.</li>
+  <li>Імені, прізвища, дати народження, адреси, email. (Ім'я для «Дня ангела» залишається на телефоні — див. пункт 2.1.)</li>
   <li>Номера телефону.</li>
-  <li>Геолокації.</li>
+  <li>Точної геолокації (GPS, Wi-Fi, мереж): застосунок не має дозволу на місцезнаходження. Приблизне місцезнаходження (країна) описано в пунктах 2.2 і 3.1.</li>
   <li>Списку контактів, фотографій, файлів поза застосунком.</li>
-  <li>Аналітики поведінки, рекламних ідентифікаторів, профілювання.</li>
-  <li>Сповідей, духовних бесід, текстів особистих молитов.</li>
+  <li>Рекламних ідентифікаторів, профілювання: збірка не оголошує дозволів на рекламний ідентифікатор.</li>
+  <li>Сповідей, духовних бесід, текстів ваших молитов чи нотаток.</li>
 </ul>
-
-<h2>3. Звіти про збої (Sentry)</h2>
-<p>Якщо застосунок «падає», ми отримуємо технічний звіт через сервіс <strong>Sentry</strong>, що містить:</p>
+<h2 id="uk-3">3. Звіти про збої та анонімна телеметрія (лише за вашою згодою)</h2>
+<p>Цей розділ описує єдині дані, які застосунок надсилає понад пункт 2.2, і лише якщо ви самі це дозволили.</p>
+<h3>3.1. Що надсилається</h3>
+<p><strong>У версії 1.0 перемикач «Анонімна телеметрія» неактивний: увімкнути його не можна, тож застосунок нічого з переліченого нижче не надсилає.</strong> Якщо в наступній версії його буде відкрито, діятиме таке: якщо ви самі ввімкнете «Анонімну телеметрію» (Налаштування → «Конфіденційність»; <strong>за замовчуванням вимкнено</strong>), застосунок почне надсилати:</p>
 <ul>
-  <li>Модель пристрою та версію Android.</li>
-  <li>Версію застосунку.</li>
-  <li>Стек помилки (технічну інформацію про те, який рядок коду спричинив збій).</li>
+  <li><strong>Анонімні події використання (Firebase Analytics, Google)</strong> — назва події (наприклад, <code>home_setup_slot_shown</code>), плоский набір категорій (наприклад, <code>slot_kind=morning</code>), модель пристрою і версія застосунку, ідентифікатор екземпляра застосунку та приблизне місцезнаходження (країна, регіон), яке Google визначає за запитом.</li>
+  <li><strong>Звіти про збої (Firebase Crashlytics, Google)</strong> — якщо застосунок «падає»: модель пристрою, версія Android, версія застосунку, стек помилки (який рядок коду спричинив збій) та технічний стан пристрою на момент збою, ідентифікатор установки Crashlytics.</li>
 </ul>
-<p>Звіт <strong>не</strong> містить особистих даних, текстів молитов, інтенцій або іншого контенту, який ви ввели. Ці звіти допомагають нам швидко виправляти помилки.</p>
-
-<h2>4. ШІ-радник (експериментальна функція)</h2>
-<p>Розділ «Запитання» використовує локальну мовну модель ШІ, щоб допомогти знайти молитви або відповіді на духовні питання у межах нашої бази знань. <strong>Усі обчислення відбуваються повністю на вашому пристрої</strong> — ваші запитання не надсилаються на сервер, не передаються третім сторонам і не зберігаються поза пристроєм. Якщо в майбутніх версіях запитання почнуть оброблятися хмарним сервісом, цю політику буде оновлено заздалегідь і вам буде запропоновано окрему згоду.</p>
-<blockquote><strong>Важливо:</strong> ШІ-радник не є заміною священника, духівника або сповіді. Для духовних питань звертайтеся до свого пароха.</blockquote>
-
-<h2>5. Діти (режим «Дитячий»)</h2>
-<p>Застосунок призначений для всіх вікових категорій від 7 років. Режим «Дитячий» не змінює перелік даних, що збираються — він лише впливає на оформлення інтерфейсу. Ми не збираємо жодних додаткових даних про неповнолітніх користувачів.</p>
-
-<h2>6. Третя сторона</h2>
+<p>Поки опція вимкнена, жодна з цих служб нічого не збирає й не надсилає: збір Firebase вимкнено на рівні самих бібліотек. Вимкнути опцію можна будь-коли в тому ж місці: тоді надсилання припиняється, а ще не надіслані звіти Crashlytics видаляються з телефону.</p>
+<h3>3.2. Чого ці звіти <strong>не</strong> містять</h3>
+<p>Ми <strong>ніколи</strong> не додаємо до подій і звітів ваших імен, текстів, які ви вводите, чи будь-яких вільнотекстових даних користувача. Інтерфейс емісії подій (<code>TelemetryGateway</code>) приймає лише плоскі ключі без вільного тексту.</p>
+<h2 id="uk-4">4. Функції, яких у цій версії немає</h2>
+<p>У версії 1.0 немає входу й облікових записів, парафій і спільнот, push-сповіщень, ШІ-радника та режиму «Дитячий». Ці функції вимкнені, нічого не збирають і нічого не надсилають. Перш ніж будь-яку з них буде ввімкнено, ця політика буде оновлена (розділ 8).</p>
+<h2 id="uk-5">5. Діти</h2>
+<p>Застосунок призначений для користувачів віком <strong>від 13 років</strong> і не спрямований на дітей молодшого віку: у версії 1.0 режим «Дитячий» вимкнений. Він не збирає даних про вік чи особу користувача, не містить реклами й соціальних функцій. Якщо вам відомо, що дитина молодша за 13 років користується застосунком із ввімкненою анонімною телеметрією, вимкніть її в Налаштуваннях або напишіть нам (розділ 9).</p>
+<h2 id="uk-6">6. Третя сторона</h2>
 <ul>
-  <li><strong>Google Firebase</strong> (Firestore, Cloud Messaging, Functions) — для функцій спільноти та сповіщень. Підпадає під <a href="https://policies.google.com/privacy">політику конфіденційності Google</a>.</li>
-  <li><strong>Sentry</strong> — для звітів про збої. Підпадає під <a href="https://sentry.io/privacy/">політику конфіденційності Sentry</a>.</li>
-  <li><strong>GitHub</strong> (опційно, лише за вашою дією) — якщо ви обираєте «Надіслати через GitHub» у функції «Запропонувати виправлення», застосунок відкриває сторінку створення задачі на github.com. Підпадає під <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">політику конфіденційності GitHub</a>.</li>
+  <li><strong>Google Firebase</strong> (Remote Config; за вашою згодою — Analytics і Crashlytics) — виступає як постачальник послуг, що обробляє дані від нашого імені. Підпадає під <a href="https://policies.google.com/privacy">політику конфіденційності Google</a>.</li>
+  <li><strong>Telegram</strong> (опційно, лише за вашою дією) — якщо ви користуєтеся функцією «Повідомити про помилку» (Літургія) або «Відгук про роздум» («Думка дня») і натискаєте «Відкрити Telegram», застосунок лише відкриває публічну групу проєкту в Telegram (або в браузері) з уже набраним текстом звіту: розділ, тип звіту, ідентифікатор фрагмента, дата, мова тексту, версія застосунку, короткий уривок і ваш коментар, якщо ви його додали. Імені й контактних даних у звіті немає; надсилаєте його ви самі, і його побачать учасники групи. Самостійно застосунок нічого не передає. Підпадає під <a href="https://telegram.org/privacy">політику конфіденційності Telegram</a>.</li>
   <li><strong>Google Play</strong> — для дистрибуції застосунку. Google Play збирає власну анонімну статистику (кількість встановлень, версія Android тощо) — нею керує Google.</li>
 </ul>
 <p>Ми не передаємо жодних ваших даних рекламним мережам, аналітичним сервісам поведінки користувачів або брокерам даних.</p>
-
-<h2>7. Ваші права</h2>
+<h2 id="uk-7">7. Ваші права</h2>
 <p>Ви можете в будь-який час:</p>
 <ul>
-  <li>Видалити застосунок — усі локальні дані стираються разом з ним.</li>
-  <li>Вийти з парафії в розділі «Спільнота» — ваш ідентифікатор у Firebase знеактивлюється.</li>
-  <li>Звернутися до нас за адресою <span class="placeholder">[вказати контактну адресу]</span> з проханням видалити дані, що зберігаються в хмарі.</li>
+  <li>Вимкнути «Анонімну телеметрію» в Налаштуваннях, коли цей перемикач доступний, — збір подій і звітів про збої припиняється. (У версії 1.0 він неактивний і нічого не збирається.)</li>
+  <li>Видалити застосунок — усі локальні дані стираються разом з ним, а Google автоматично видаляє ідентифікатор установки після періоду неактивності відповідно до власної політики.</li>
+  <li>Звернутися до нас за адресою oros.molytovnyk@gmail.com з проханням видалити дані, що могли бути надіслані до Firebase.</li>
 </ul>
-
-<h2>8. Зміни</h2>
-<p>Ми можемо оновлювати цю політику. Дату останньої редакції завжди вказано на початку сторінки. Суттєві зміни анонсуються в самому застосунку.</p>
-
-<h2>9. Контакти</h2>
-<p><span class="placeholder">[вказати контактну адресу парафії/єпархії після рішення про хостинг]</span></p>
-
+<h2 id="uk-8">8. Зміни</h2>
+<p>Ми можемо оновлювати цю політику. Дату останньої редакції завжди вказано на початку сторінки. Перш ніж у застосунку буде ввімкнено функції, що передають більше даних (вхід, парафія, спільнота, push-сповіщення), цю політику буде оновлено, а суттєві зміни анонсовано в самому застосунку.</p>
+<h2 id="uk-9">9. Контакти</h2>
+<p>Електронна пошта: oros.molytovnyk@gmail.com</p>
 <hr>
-<footer>
-  <p>Молитовник — Українська Греко-Католицька Церква. Джерело тексту: <a href="https://github.com/SichAlexander/Molutovnuk/blob/main/docs/legal/privacy-policy-uk.md">github.com/SichAlexander/Molutovnuk</a>.</p>
-</footer>
-
+<section id="en" lang="en">
+<h1>Privacy Policy — Molytovnyk</h1>
+<p class="meta">Revision: 2026-12-14 · English translation; the Ukrainian text above is authoritative.</p>
+<h2 id="en-1">1. Who we are</h2>
+<p><strong>Molytovnyk</strong> («Молитовник») is an electronic prayer book of the Ukrainian Greek Catholic Church for the daily prayer rule, the Divine Liturgy and the Psalter. The app is developed and maintained by <strong>Oros Team</strong>.</p>
+<h2 id="en-2">2. What data we collect</h2>
+<p>Molytovnyk is built <strong>offline-first</strong> and collects <strong>as little data as possible</strong>. The app has no accounts, no sign-in, no parishes and no communities: everything you pray, read and set up stays on your phone.</p>
+<h3>2.1. On your device only (never leaves the phone)</h3>
+<ul>
+  <li>Display settings: light/dark theme, the chosen colour theme (Standard, Rose, Luke, Sky), text size.</li>
+  <li>Local prayer reminders (the reminder times).</li>
+  <li>Local reading progress (for example, in the Psalter).</li>
+  <li>The "Angel Day" feature (when it is switched on): the name you enter yourself, the patron saint you choose and the dates of your name days. They are used only to show your saint and remind you of your name day on this phone.</li>
+  <li>A randomly generated local device identifier; it stays on the phone and is never sent anywhere.</li>
+  <li>"Share" cards with a prayer or the text of the day: the image is created on the phone and handed only to the app you pick yourself in the system "Share" menu.</li>
+</ul>
+<p>This data is stored on your device. The app does not send it anywhere; we cannot see it and have no access to it.</p>
+<p><strong>Android backup.</strong> If Google backup is switched on on your phone, Android may save a copy of this local data to <strong>your own</strong> Google account and restore it to a new phone. Android does this according to your phone's settings; neither we nor Firebase receive these copies or have access to them. You can turn backup off in Android settings.</p>
+<h3>2.2. Whenever the app has internet access: app configuration (Firebase Remote Config)</h3>
+<p>At launch, and each time you return to the app (no more than once an hour), the app contacts <strong>Firebase Remote Config</strong> (Google) to learn whether an app update is needed and which features are switched on. For this the service assigns the app a <strong>Firebase installation ID</strong> and receives the ordinary technical details of the request: app version, Android version, language, time zone and the country (country code) of the device, and the IP address. The country code is the only "approximate location" we know of; the app does not ask for precise location (GPS). This identifier contains no name, phone number or email and is not linked to any account. It is needed only for the app to work. Without internet access the app works with its built-in values.</p>
+<p>Network features that could send more (sign-in, parish, community, push notifications) are <strong>switched off</strong> in this version and send nothing.</p>
+<h3>2.3. What we do <strong>not</strong> collect</h3>
+<ul>
+  <li>Name, surname, date of birth, address, email. (The name for "Angel Day" stays on the phone; see section 2.1.)</li>
+  <li>Phone number.</li>
+  <li>Precise location (GPS, Wi-Fi, networks): the app has no location permission. Approximate location (country) is described in sections 2.2 and 3.1.</li>
+  <li>Your contacts, photos, or files outside the app.</li>
+  <li>Advertising identifiers or profiling: the build declares no advertising-identifier permissions.</li>
+  <li>Confessions, spiritual conversations, the texts of your prayers or notes.</li>
+</ul>
+<h2 id="en-3">3. Crash reports and anonymous telemetry (only with your consent)</h2>
+<p>This section describes the only data the app sends beyond section 2.2, and only if you have allowed it yourself.</p>
+<h3>3.1. What is sent</h3>
+<p><strong>In version 1.0 the "Anonymous telemetry" switch is inactive: it cannot be turned on, so the app sends none of the data listed below.</strong> If a later version makes it available, this applies: if you switch on "Anonymous telemetry" yourself (Settings → "Privacy"; <strong>off by default</strong>), the app starts sending:</p>
+<ul>
+  <li><strong>Anonymous usage events (Firebase Analytics, Google)</strong> — the event name (for example, <code>home_setup_slot_shown</code>), a flat set of categories (for example, <code>slot_kind=morning</code>), the device model and app version, an app-instance identifier, and the approximate location (country, region) that Google derives from the request.</li>
+  <li><strong>Crash reports (Firebase Crashlytics, Google)</strong> — if the app crashes: device model, Android version, app version, the error stack (which line of code caused the crash), the technical state of the device at the moment of the crash, and a Crashlytics installation identifier.</li>
+</ul>
+<p>While the option is off, none of these services collects or sends anything: Firebase collection is switched off in the libraries themselves. You can switch the option off at any time in the same place: sending then stops, and Crashlytics reports that have not yet been sent are deleted from the phone.</p>
+<h3>3.2. What these reports do <strong>not</strong> contain</h3>
+<p>We <strong>never</strong> add your name, text you type, or any free-text user data to events or reports. The event interface (<code>TelemetryGateway</code>) accepts only flat keys with no free text.</p>
+<h2 id="en-4">4. Features not in this version</h2>
+<p>Version 1.0 has no sign-in or accounts, no parishes or communities, no push notifications, no AI advisor and no "Kids" mode. These features are switched off, collect nothing and send nothing. Before any of them is switched on, this policy will be updated (section 8).</p>
+<h2 id="en-5">5. Children</h2>
+<p>The app is intended for users aged <strong>13 and over</strong> and is not directed at younger children: in version 1.0 the "Kids" mode is switched off. It collects no data about the user's age or identity and contains no advertising and no social features. If you know that a child under 13 is using the app with anonymous telemetry switched on, switch it off in Settings or write to us (section 9).</p>
+<h2 id="en-6">6. Third parties</h2>
+<ul>
+  <li><strong>Google Firebase</strong> (Remote Config; with your consent, Analytics and Crashlytics) — acts as a service provider processing data on our behalf. Subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li><strong>Telegram</strong> (optional, only by your action) — if you use the "Report an error" (Liturgy) or "Feedback on the reflection" ("Thought of the day") feature and tap "Open Telegram", the app only opens the project's public Telegram group (or a browser) with the report text pre-typed: the section, the report type, the passage id, the date, the text language, the app version, a short excerpt and your comment if you added one. The report carries no name or contact details; you send it yourself, and the group's members will see it. The app transmits nothing itself. Subject to the <a href="https://telegram.org/privacy">Telegram Privacy Policy</a>.</li>
+  <li><strong>Google Play</strong> — for distributing the app. Google Play collects its own anonymous statistics (number of installs, Android version, etc.), managed by Google.</li>
+</ul>
+<p>We do not pass any of your data to advertising networks, behavioural analytics services or data brokers.</p>
+<h2 id="en-7">7. Your rights</h2>
+<p>At any time you can:</p>
+<ul>
+  <li>Switch off "Anonymous telemetry" in Settings, when the switch is available — collection of events and crash reports stops. (In version 1.0 it is inactive and nothing is collected.)</li>
+  <li>Uninstall the app — all local data is erased with it, and Google automatically deletes the installation identifier after a period of inactivity under its own policy.</li>
+  <li>Write to us at oros.molytovnyk@gmail.com to ask us to delete data that may have been sent to Firebase.</li>
+</ul>
+<h2 id="en-8">8. Changes</h2>
+<p>We may update this policy. The date of the latest revision is always shown at the top of the page. Before features that send more data (sign-in, parish, community, push notifications) are switched on in the app, this policy will be updated, and material changes will be announced in the app itself.</p>
+<h2 id="en-9">9. Contact</h2>
+<p>Email: oros.molytovnyk@gmail.com</p>
+</section>
+<footer>Молитовник · Molytovnyk · Oros Team</footer>
 </div>
 </body>
 </html>
