@@ -14,9 +14,9 @@
 <meta property="og:description" content="Літургія, Псалтир, молитви й церковний календар. Без інтернету, без реклами, без облікового запису.">
 <meta property="og:url" content="https://sichalexander.github.io/molytovnyk-site/">
 <meta property="og:image" content="https://sichalexander.github.io/molytovnyk-site/assets/og-image.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="500">
-<meta property="og:image:alt" content="Молитовник — щоденна молитва УГКЦ">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Команда Oros · Молитовник — щоденна молитва УГКЦ">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   @font-face {
@@ -31,9 +31,9 @@
     --paper: #F4ECDD;
     --card: #FBF6EC;
     --band: #EADFCB;
-    --violet: #3B2366;
-    --violet-text: #E9DDFB;
-    --gold: #F2C766;
+    --violet: #1F3A93;
+    --violet-text: #DCE3F5;
+    --gold: #E8C25A;
     --gold-text: #8A5A12;
     --link: #6B4410;
     --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -47,9 +47,9 @@
   img { max-width: 100%; }
   .wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
-  header { background: var(--violet); color: #F6EFFF; }
+  header { background: var(--violet); color: #F4ECD8; }
   nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
-  .brand { display: flex; align-items: center; gap: 12px; color: #F6EFFF; text-decoration: none; font-family: var(--display); font-size: 26px; font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #F4ECD8; text-decoration: none; font-family: var(--display); font-size: 26px; font-weight: 600; }
   .brand img { width: 40px; height: 40px; border-radius: 10px; }
   .menu { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
   .menu a { color: var(--violet-text); padding: 10px 0; }
@@ -57,20 +57,23 @@
   .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 48px; padding-bottom: 96px; }
   .hero-text { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
   .eyebrow { margin: 0; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(48px, 7vw, 76px); line-height: 1.02; color: #FFF8E8; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(40px, 5.4vw, 56px); line-height: 1.05; color: #FFF8E8; }
+  .oros { display: flex; flex-direction: column; gap: 4px; }
+  .lockup { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(110px, 16vw, 168px); line-height: 1; color: var(--paper); white-space: nowrap; }
+  .lockup svg { width: .68em; height: .8em; vertical-align: -.13em; margin-right: .01em; }
   .lead { margin: 0; font-size: 20px; line-height: 1.6; color: var(--violet-text); max-width: 560px; }
   .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; }
-  .btn:hover { color: var(--ink); background: #F6D486; }
-  .actions .plain { min-height: 52px; display: inline-flex; align-items: center; color: #F6EFFF; font-size: 17px; }
+  .btn:hover { color: var(--ink); background: #FFD27A; }
+  .actions .plain { min-height: 52px; display: inline-flex; align-items: center; color: #F4ECD8; font-size: 17px; }
   .status { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--violet-text); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-  .testers { margin-top: 24px; background: var(--violet); color: #F6EFFF; border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .testers { margin-top: 24px; background: var(--violet); color: #F4ECD8; border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
   .testers h3 { font-family: var(--display); font-size: 34px; font-weight: 600; color: #FFF8E8; margin-bottom: 8px; }
   .testers p { font-size: 17px; line-height: 1.6; color: var(--violet-text); max-width: 600px; }
   @media (max-width: 600px) { .testers { padding: 28px 24px; } .testers h3 { font-size: 28px; } }
   .hero-shot { flex: 1 1 320px; max-width: 360px; margin: 0 auto; }
-  .shot { width: 100%; height: auto; aspect-ratio: 1080 / 2280; object-fit: cover; border-radius: 28px; display: block; box-shadow: 0 18px 40px rgba(42, 30, 20, .18); }
+  .shot { width: 100%; height: auto; aspect-ratio: 1080 / 2280; object-fit: cover; border-radius: 28px; display: block; box-shadow: 0 18px 40px rgba(8, 14, 40, .30); }
 
   section { padding-top: 80px; padding-bottom: 80px; }
   h2 { margin: 0 0 16px; font-family: var(--display); font-size: 48px; font-weight: 600; line-height: 1.1; }
@@ -98,7 +101,7 @@
   .step { background: var(--card); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
   .step .when { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
   .step p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
-  .step.now { background: var(--violet); color: #F6EFFF; }
+  .step.now { background: var(--violet); color: #F4ECD8; }
   .step.now .when { color: var(--gold); }
   .step.now p { color: var(--violet-text); }
 
@@ -122,8 +125,11 @@
   </nav>
   <div id="top" class="wrap hero">
     <div class="hero-text">
-      <p class="eyebrow">Українська Греко-Католицька Церква</p>
-      <h1>Щоденна молитва — завжди з вами</h1>
+      <div class="oros">
+        <p class="eyebrow">Команда</p>
+        <p class="lockup" role="img" aria-label="Oros"><svg viewBox="26 22 56 66" aria-hidden="true"><g fill="#E8C25A"><circle cx="46.27" cy="73.78" r="2.5"/><circle cx="39.31" cy="70.23" r="2.5"/><circle cx="33.77" cy="64.69" r="2.5"/><circle cx="30.22" cy="57.73" r="2.5"/><circle cx="29.00" cy="50.00" r="2.5"/><circle cx="30.22" cy="42.27" r="2.5"/><circle cx="33.77" cy="35.31" r="2.5"/><circle cx="39.31" cy="29.77" r="2.5"/><circle cx="46.27" cy="26.22" r="2.5"/><circle cx="54.00" cy="25.00" r="2.5"/><circle cx="61.73" cy="26.22" r="2.5"/><circle cx="68.69" cy="29.77" r="2.5"/><circle cx="74.23" cy="35.31" r="2.5"/><circle cx="77.78" cy="42.27" r="2.5"/><circle cx="79.00" cy="50.00" r="2.5"/><circle cx="77.78" cy="57.73" r="2.5"/><circle cx="74.23" cy="64.69" r="2.5"/><circle cx="68.69" cy="70.23" r="2.5"/><path d="M52.6,74 h2.8 v12 h-2.8 Z M49,77.6 h10 v2.6 h-10 Z"/><path d="M54,35 C59,42.5 61.5,47.5 61.5,51.5 C61.5,56.2 58.2,59.5 54,59.5 C49.8,59.5 46.5,56.2 46.5,51.5 C46.5,47.5 49,42.5 54,35 Z"/></g><ellipse cx="54" cy="52.5" rx="3" ry="4.4" fill="#FFF4D6"/></svg>ros</p>
+      </div>
+      <h1>Молитовник — щоденна молитва завжди з вами</h1>
       <p class="lead">Божественна Літургія, Псалтир, молитви й церковний календар в одному спокійному застосунку. Працює без інтернету, без реклами й без облікового запису.</p>
       <div class="actions">
         <a class="btn" href="#testers">Стати тестувальником</a>
