@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Політика конфіденційності — Молитовник</title>
 <style>
   :root {
@@ -114,7 +115,7 @@
 <h2 id="uk-3">3. Звіти про збої та анонімна телеметрія (лише за вашою згодою)</h2>
 <p>Цей розділ описує єдині дані, які застосунок надсилає понад пункт 2.2, і лише якщо ви самі це дозволили.</p>
 <h3>3.1. Що надсилається</h3>
-<p>Якщо ви самі ввімкнете «Анонімну телеметрію» (Налаштування → «Конфіденційність»; <strong>за замовчуванням вимкнено</strong>), застосунок почне надсилати:</p>
+<p><strong>У версії 1.0 перемикач «Анонімна телеметрія» неактивний: увімкнути його не можна, тож застосунок нічого з переліченого нижче не надсилає.</strong> Якщо в наступній версії його буде відкрито, діятиме таке: якщо ви самі ввімкнете «Анонімну телеметрію» (Налаштування → «Конфіденційність»; <strong>за замовчуванням вимкнено</strong>), застосунок почне надсилати:</p>
 <ul>
   <li><strong>Анонімні події використання (Firebase Analytics, Google)</strong> — назва події (наприклад, <code>home_setup_slot_shown</code>), плоский набір категорій (наприклад, <code>slot_kind=morning</code>), модель пристрою і версія застосунку, ідентифікатор екземпляра застосунку та приблизне місцезнаходження (країна, регіон), яке Google визначає за запитом.</li>
   <li><strong>Звіти про збої (Firebase Crashlytics, Google)</strong> — якщо застосунок «падає»: модель пристрою, версія Android, версія застосунку, стек помилки (який рядок коду спричинив збій) та технічний стан пристрою на момент збою, ідентифікатор установки Crashlytics.</li>
@@ -136,7 +137,7 @@
 <h2 id="uk-7">7. Ваші права</h2>
 <p>Ви можете в будь-який час:</p>
 <ul>
-  <li>Вимкнути «Анонімну телеметрію» в Налаштуваннях — збір подій і звітів про збої припиняється.</li>
+  <li>Вимкнути «Анонімну телеметрію» в Налаштуваннях, коли цей перемикач доступний, — збір подій і звітів про збої припиняється. (У версії 1.0 він неактивний і нічого не збирається.)</li>
   <li>Видалити застосунок — усі локальні дані стираються разом з ним, а Google автоматично видаляє ідентифікатор установки після періоду неактивності відповідно до власної політики.</li>
   <li>Звернутися до нас за адресою oros.molytovnyk@gmail.com з проханням видалити дані, що могли бути надіслані до Firebase.</li>
 </ul>
@@ -178,7 +179,7 @@
 <h2 id="en-3">3. Crash reports and anonymous telemetry (only with your consent)</h2>
 <p>This section describes the only data the app sends beyond section 2.2, and only if you have allowed it yourself.</p>
 <h3>3.1. What is sent</h3>
-<p>If you switch on "Anonymous telemetry" yourself (Settings → "Privacy"; <strong>off by default</strong>), the app starts sending:</p>
+<p><strong>In version 1.0 the "Anonymous telemetry" switch is inactive: it cannot be turned on, so the app sends none of the data listed below.</strong> If a later version makes it available, this applies: if you switch on "Anonymous telemetry" yourself (Settings → "Privacy"; <strong>off by default</strong>), the app starts sending:</p>
 <ul>
   <li><strong>Anonymous usage events (Firebase Analytics, Google)</strong> — the event name (for example, <code>home_setup_slot_shown</code>), a flat set of categories (for example, <code>slot_kind=morning</code>), the device model and app version, an app-instance identifier, and the approximate location (country, region) that Google derives from the request.</li>
   <li><strong>Crash reports (Firebase Crashlytics, Google)</strong> — if the app crashes: device model, Android version, app version, the error stack (which line of code caused the crash), the technical state of the device at the moment of the crash, and a Crashlytics installation identifier.</li>
@@ -200,7 +201,7 @@
 <h2 id="en-7">7. Your rights</h2>
 <p>At any time you can:</p>
 <ul>
-  <li>Switch off "Anonymous telemetry" in Settings — collection of events and crash reports stops.</li>
+  <li>Switch off "Anonymous telemetry" in Settings, when the switch is available — collection of events and crash reports stops. (In version 1.0 it is inactive and nothing is collected.)</li>
   <li>Uninstall the app — all local data is erased with it, and Google automatically deletes the installation identifier after a period of inactivity under its own policy.</li>
   <li>Write to us at oros.molytovnyk@gmail.com to ask us to delete data that may have been sent to Firebase.</li>
 </ul>
