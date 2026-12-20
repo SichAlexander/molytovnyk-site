@@ -62,6 +62,8 @@ details.q .a p:last-child{margin-bottom:0}
 .rel:last-child{padding-bottom:0}
 .rel::before{content:"";position:absolute;left:-9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
 .rel.first::before{background:var(--gold)}
+.rel.soon::before{border-style:dashed}
+.rel.soon .card{background:transparent;border-style:dashed;border-color:#C9B48A}
 .rel h2{margin:0 0 4px;font-size:34px}
 .rel .meta{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
 .rel ul{padding-left:20px}
@@ -94,6 +96,12 @@ footer{background:var(--ink);color:var(--band)}
 </header>
 <main id="main" class="wrap">
 <p style="margin-bottom:40px">Молитовник для Android зараз отримують тестувальники в Google Play. Оновлення приходять автоматично. Нижче — що змінилося в кожній збірці, від найновішої.</p>
+
+<article class="rel soon" aria-labelledby="v12">
+ <h2 id="v12">Версія 1.0.2 — незабаром</h2>
+ <p class="meta">Готується</p>
+ <div class="card"><p style="margin:0">Наступне оновлення з виправленнями. Що саме змінилося, з’явиться тут, щойно версія надійде в Google Play.</p></div>
+</article>
 
 <article class="rel first" aria-labelledby="v11">
  <h2 id="v11">Версія 1.0.1 · збірка 11</h2>
