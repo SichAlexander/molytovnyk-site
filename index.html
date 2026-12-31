@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Молитовник Орос — щоденна молитва для вірних МГКЄ</title>
 <meta name="description" content="Божественна Літургія, Псалтир, молитви й церковний календар в одному застосунку для вірних Мукачівської греко-католицької єпархії. Без інтернету, без реклами, без облікового запису.">
+<meta name="apple-itunes-app" content="app-id=6849130656">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
@@ -37,6 +38,7 @@ figure{margin:0;display:flex;flex-direction:column;gap:12px}
 figcaption{text-align:center;font-size:15px;color:var(--ink-soft)}
 .tag{display:inline-block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:12px;font-weight:600}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:#1C130B;font-weight:600;font-size:17px;text-decoration:none}
+.btn.ghost{background:transparent;color:#F4ECD8;border:1.5px solid var(--gold)}
 
 /* 1 hero */
 .hero{background:var(--violet);color:#F4ECD8}
@@ -54,8 +56,8 @@ figcaption{text-align:center;font-size:15px;color:var(--ink-soft)}
 .chipsrow li{border:1.5px solid rgba(232,194,90,.55);border-radius:999px;padding:8px 16px;font-size:15px;color:#F4ECD8}
 .hero .acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .hero .acts .plain{min-height:52px;display:inline-flex;align-items:center;color:#F4ECD8;font-size:17px}
-.status{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--violet-text)}
-.status .dot{width:10px;height:10px;border-radius:50%;background:#7FD18B;box-shadow:0 0 0 4px rgba(127,209,139,.25)}
+.status{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--violet-text)}
+.status .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#7FD18B;box-shadow:0 0 0 4px rgba(127,209,139,.25)}
 .hero .ph{flex:1 1 300px;max-width:340px;margin:0 auto}
 .hero .ph .shot{box-shadow:0 18px 40px rgba(8,14,40,.35)}
 
@@ -135,10 +137,9 @@ details.more li b{color:var(--ink);display:block;font-size:16px}
 .card .mockwrap{max-width:260px;width:100%;margin:16px auto 0}
 .card .note{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:8px}
 .card details.more{background:var(--paper);margin-top:auto}
-.ios{grid-column:1/-1;background:var(--ink);color:#F4ECD8;flex-direction:row;flex-wrap:wrap;align-items:center;gap:28px}
+.ios{margin-bottom:24px;background:var(--ink);color:#F4ECD8;flex-direction:row;flex-wrap:wrap;align-items:center;gap:28px}
 .ios h3{color:#FFF8E8;font-size:32px}
 .ios p{font-size:17px;line-height:1.6;color:var(--band)}
-.ios .pill{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:10px 22px;font-size:15px;font-weight:600;margin-left:auto}
 .when{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:17px;color:var(--ink-soft)}
 .when b{color:var(--ink)}
 .when span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:2px}
@@ -195,8 +196,8 @@ footer{background:var(--ink);color:var(--band)}
     <h1>Ваше молитовне правило на кожен день</h1>
     <p class="lead">Молитовник сам підбирає тексти за церковним календарем: Літургія, Псалтир і молитви на сьогодні — вам лишається тільки молитися.</p>
     <ul class="chipsrow" aria-label="Головне"><li>Без інтернету</li><li>Без реклами</li><li>Без реєстрації</li></ul>
-    <div class="acts"><a class="btn" href="#testers">Стати тестувальником</a><a class="plain" href="privacy/">Як ми ставимося до ваших даних</a></div>
-    <p class="status"><span class="dot" aria-hidden="true"></span>Зараз — закрите тестування в Google Play для Android</p>
+    <div class="acts"><a class="btn" href="https://apps.apple.com/app/id6849130656" rel="noopener">Завантажити в App Store</a><a class="btn ghost" href="#testers">Тестувати на Android</a><a class="plain" href="privacy/">Як ми ставимося до ваших даних</a></div>
+    <p class="status"><span class="dot" aria-hidden="true"></span>iPhone та iPad — уже в App Store. Android — закрите тестування в Google Play</p>
    </div>
    <div class="ph"><img class="shot" src="assets/home-light.webp" width="720" height="1616" alt="Головний екран: різдвяне привітання, свіча й найближчі події"></div>
   </div>
@@ -208,6 +209,11 @@ footer{background:var(--ink);color:var(--band)}
 <section id="now" class="wrap" aria-labelledby="now-h" style="padding-bottom:40px">
  <h2 id="now-h">Що є вже зараз</h2>
  <p class="intro" style="margin-bottom:24px">Усе нижче вже працює в застосунку — відкрийте й моліться.</p>
+ <article class="card ios" id="iphone">
+  <svg width="48" height="80" viewBox="0 0 72 120" aria-hidden="true"><rect x="3" y="3" width="66" height="114" rx="14" fill="none" stroke="#E8C25A" stroke-width="3"/><rect x="26" y="10" width="20" height="6" rx="3" fill="#E8C25A"/><circle cx="36" cy="60" r="12" fill="none" stroke="#E8C25A" stroke-width="2.5" stroke-dasharray="2.5 4.2"/></svg>
+  <div style="flex:1 1 360px"><h3>Молитовник на iPhone та iPad</h3><p>Безкоштовно в App Store. Потрібна iOS 16 або новіша.</p></div>
+  <a class="btn" href="https://apps.apple.com/app/id6849130656" rel="noopener">Завантажити в App Store</a>
+ </article>
  <div class="row">
   <div class="rt"><h3>Божественна Літургія</h3><p>Чин на кожен день зі змінними частинами свята. Церковнослов'янською або українською — окремо для частин священика й відповідей людей. Читання — українською.</p></div>
   <div class="two"><figure><img loading="lazy" class="shot" src="assets/lang-cs.webp" width="720" height="1616" alt="Тропар і кондак дня церковнослов'янською"><figcaption>Церковнослов'янська</figcaption></figure><figure><img loading="lazy" class="shot" src="assets/lang-ua.webp" width="720" height="1616" alt="Тропар і кондак дня українською"><figcaption>Українська</figcaption></figure></div>
@@ -226,7 +232,7 @@ footer{background:var(--ink);color:var(--band)}
 <section id="new" class="wrap" aria-labelledby="new-h" style="padding-top:0;padding-bottom:40px">
  <span class="tag">Нове</span>
  <h2 id="new-h">Що нового</h2>
- <p class="intro" style="margin-bottom:24px">Ось що з’явилося в останніх версіях застосунку.</p>
+ <p class="intro" style="margin-bottom:24px">Ось що з’явилося в останніх версіях для Android. На iPhone та iPad — з найближчим оновленням.</p>
  <div class="row">
   <div class="rt"><h3>«Розмова»</h3><p>Новий вигляд Літургії. Видно, хто промовляє — священник, диякон чи люди, — і коли відповідати.</p></div>
   <div class="two"><figure><img loading="lazy" class="shot" src="assets/rozmova.webp" width="720" height="1616" alt="Літургія у вигляді «Розмова»: слова диякона й відповіді людей"><figcaption>«Розмова»</figcaption></figure><figure><img loading="lazy" class="shot" src="assets/liturgy.webp" width="720" height="1616" alt="Літургія: тропарі та кондаки дня"><figcaption>Звичайний вигляд</figcaption></figure></div>
@@ -287,7 +293,7 @@ footer{background:var(--ink);color:var(--band)}
 <section id="testers-s" class="wrap" aria-labelledby="test-h" style="padding-top:0">
  <div class="testers on-dark" id="testers">
   <div>
-   <h2 id="test-h">Допоможіть випустити Молитовник</h2>
+   <h2 id="test-h">Допоможіть випустити Молитовник на Android</h2>
    <p class="lead">Потрібен телефон на Android і обліковий запис Google.</p>
    <ol class="steps">
     <li><span><b>Напишіть нам</b> — вкажіть адресу Google, з якою заходите в Google Play.</span></li>
@@ -301,7 +307,7 @@ footer{background:var(--ink);color:var(--band)}
   </div>
   <div class="side">
    <a class="btn" style="align-self:flex-start" href="mailto:oros.molytovnyk@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B5%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%82%D0%B8%20%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA">Написати нам</a>
-   <div class="fb"><b>Помітили помилку в тексті?</b>Натисніть і утримуйте текст Літургії — звіт уже набрано, лишиться надіслати в нашу <a href="https://t.me/molytovnyk_feedback" rel="noopener">групу в Telegram</a>.</div>
+   <div class="fb"><b>Помітили помилку в тексті?</b>На Android натисніть і утримуйте текст Літургії — звіт уже набрано, лишиться надіслати в нашу <a href="https://t.me/molytovnyk_feedback" rel="noopener">групу в Telegram</a>. З iPhone просто напишіть у цю групу.</div>
   </div>
  </div>
 </section>
@@ -357,11 +363,6 @@ footer{background:var(--ink);color:var(--band)}
     </ul></div>
    </details>
   </article>
-  <article class="card ios">
-   <svg width="48" height="80" viewBox="0 0 72 120" aria-hidden="true"><rect x="3" y="3" width="66" height="114" rx="14" fill="none" stroke="#E8C25A" stroke-width="3"/><rect x="26" y="10" width="20" height="6" rx="3" fill="#E8C25A"/><circle cx="36" cy="60" r="12" fill="none" stroke="#E8C25A" stroke-width="2.5" stroke-dasharray="2.5 4.2"/></svg>
-   <div style="flex:1 1 420px"><h3>Скоро й на iPhone</h3><p>Ті самі тексти, календар і Літургія. Повідомимо, щойно версія з’явиться в App Store.</p></div>
-   <span class="pill">Готується</span>
-  </article>
  </div>
  <p class="when" aria-label="Орієнтовні дати"><span><b>Початок 2027</b> — відкрито для всіх у Google Play</span><span><b>Згодом</b> — День ангела: ваш святий покровитель</span></p>
 </section>
@@ -373,7 +374,7 @@ footer{background:var(--ink);color:var(--band)}
 <footer>
  <div class="wrap foot">
   <div><span class="name">Молитовник Орос · команда «Орос»</span><p class="aud">Створено для вірних Мукачівської греко-католицької єпархії</p></div>
-  <div class="links"><a href="mailto:oros.molytovnyk@gmail.com">oros.molytovnyk@gmail.com</a><a href="support/">Підтримка</a><a href="https://t.me/molytovnyk_feedback" rel="noopener">Telegram: відгуки</a><a href="history/">Історія версій</a><a href="privacy/">Політика конфіденційності</a></div>
+  <div class="links"><a href="https://apps.apple.com/app/id6849130656" rel="noopener">App Store</a><a href="mailto:oros.molytovnyk@gmail.com">oros.molytovnyk@gmail.com</a><a href="support/">Підтримка</a><a href="https://t.me/molytovnyk_feedback" rel="noopener">Telegram: відгуки</a><a href="history/">Історія версій</a><a href="privacy/">Політика конфіденційності</a></div>
  </div>
 </footer>
 
