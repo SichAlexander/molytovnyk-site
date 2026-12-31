@@ -43,7 +43,7 @@ figcaption{text-align:center;font-size:15px;color:var(--ink-soft)}
 .hero{background:var(--violet);color:#F4ECD8}
 .hero nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
 .hero nav .brand{display:flex;align-items:center;gap:12px;color:#F4ECD8;text-decoration:none;font-family:var(--display);font-size:26px;font-weight:600}
-.hero nav .links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px}
+.hero nav .links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px}
 .hero nav .links a{color:var(--violet-text);padding:10px 0}
 .hero .top{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding:32px 0 88px}
 .hero .txt{flex:999 1 480px;display:flex;flex-direction:column;gap:24px}
@@ -163,7 +163,19 @@ details.more li b{color:var(--ink);display:block;font-size:16px}
 .mock .ph figcaption{font-family:system-ui,sans-serif;font-size:10px;line-height:1.2;text-align:center;color:var(--ink-soft)}
 .mock .tabletop{height:10px;border-radius:4px;background:linear-gradient(#C9A86A,#A9773A);margin:4px -4px 14px}
 
-/* 6 footer */
+/* 6 команда */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.team .said{font-size:19px;line-height:1.65;color:var(--violet-text)}
+.team .said+.said{margin-top:20px}
+.team .said b{color:#FFF8E8;font-weight:600}
+.oros-card{background:rgba(255,255,255,.07);border:1px solid rgba(232,194,90,.35);border-radius:28px;padding:36px}
+.oros-card h3{font-family:var(--display);font-size:34px;font-weight:600;line-height:1.1;color:#FFF8E8;margin-bottom:24px}
+.years{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.years li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;font-size:16px;line-height:1.6;color:var(--violet-text)}
+.years b{font-family:var(--display);font-size:28px;font-weight:600;line-height:1;color:var(--gold)}
+.oros-card .end{margin-top:24px;font-size:17px;font-weight:600;color:#FFF8E8}
+
+/* 7 footer */
 footer{background:var(--ink);color:var(--band)}
 .foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:48px;padding-bottom:48px;font-size:16px}
 .foot .name{font-family:var(--display);font-size:24px;color:#FFF8E8}
@@ -172,9 +184,10 @@ footer{background:var(--ink);color:var(--band)}
 .foot a{color:var(--band)}
 
 @media(max-width:860px){
- .row,.split,.testers,.size,.try,.next{grid-template-columns:minmax(0,1fr)}
+ .row,.split,.testers,.size,.try,.next,.team{grid-template-columns:minmax(0,1fr)}
  .row.flip .rt{order:0}
  .try,.size,.testers{padding:32px 24px}
+ .team{gap:40px}.oros-card{padding:28px 24px}
  .hero .oros{font-size:96px}.hero h1{font-size:40px}
  .split .ph1,.try .try-phone{max-width:280px;margin:0 auto;width:100%}
 }
@@ -187,7 +200,7 @@ footer{background:var(--ink);color:var(--band)}
  <div class="wrap">
   <nav aria-label="Головне меню">
    <a class="brand" href="#top"><svg width="40" height="40" viewBox="18 18 72 72" aria-hidden="true" style="border-radius: 10px; background: #152B73"><g fill="#E8C25A"><circle cx="46.27" cy="73.78" r="2.5"></circle><circle cx="39.31" cy="70.23" r="2.5"></circle><circle cx="33.77" cy="64.69" r="2.5"></circle><circle cx="30.22" cy="57.73" r="2.5"></circle><circle cx="29.00" cy="50.00" r="2.5"></circle><circle cx="30.22" cy="42.27" r="2.5"></circle><circle cx="33.77" cy="35.31" r="2.5"></circle><circle cx="39.31" cy="29.77" r="2.5"></circle><circle cx="46.27" cy="26.22" r="2.5"></circle><circle cx="54.00" cy="25.00" r="2.5"></circle><circle cx="61.73" cy="26.22" r="2.5"></circle><circle cx="68.69" cy="29.77" r="2.5"></circle><circle cx="74.23" cy="35.31" r="2.5"></circle><circle cx="77.78" cy="42.27" r="2.5"></circle><circle cx="79.00" cy="50.00" r="2.5"></circle><circle cx="77.78" cy="57.73" r="2.5"></circle><circle cx="74.23" cy="64.69" r="2.5"></circle><circle cx="68.69" cy="70.23" r="2.5"></circle><path d="M52.6,74 h2.8 v12 h-2.8 Z M49,77.6 h10 v2.6 h-10 Z"></path><path d="M54,35 C59,42.5 61.5,47.5 61.5,51.5 C61.5,56.2 58.2,59.5 54,59.5 C49.8,59.5 46.5,56.2 46.5,51.5 C46.5,47.5 49,42.5 54,35 Z"></path></g></svg>Молитовник Орос</a>
-   <div class="links"><a href="#now">Можливості</a><a href="#new">Нове</a><a href="#testers">Тестування</a><a href="#next">Що далі</a><a href="support/">Підтримка</a><a href="history/">Історія версій</a><a href="privacy/">Конфіденційність</a></div>
+   <div class="links"><a href="#now">Можливості</a><a href="#new">Нове</a><a href="#testers">Тестування</a><a href="#next">Що далі</a><a href="#team">Команда</a><a href="support/">Підтримка</a><a href="history/">Історія версій</a><a href="privacy/">Конфіденційність</a></div>
   </nav>
   <div class="top" id="top">
    <div class="txt">
@@ -367,9 +380,31 @@ footer{background:var(--ink);color:var(--band)}
 </section>
 </div>
 
+<!-- 6 · КОМАНДА -->
+<div class="dark on-dark">
+<section id="team" class="wrap team" aria-labelledby="team-h">
+ <div>
+  <h2 id="team-h">Команда «Орос»</h2>
+  <p class="said">Молитовник створює маленька команда «Орос» для вірних Мукачівської греко-католицької єпархії — <b>без грантів і спонсорів</b>.</p>
+  <p class="said">Застосунок безкоштовний і таким залишиться: ми не продаємо функції й не ховаємо молитви за оплатою.</p>
+  <p class="said">Це не офіційний застосунок єпархії.</p>
+ </div>
+ <article class="oros-card">
+  <h3>Чому «Орос»</h3>
+  <ol class="years">
+   <li><b>1917</b><span>На Закарпатті народився Петро Павло Орос, майбутній сільський священник.</span></li>
+   <li><b>1949</b><span>Радянська влада оголосила Греко-Католицьку Церкву поза законом. Отець Петро не зрікся віри й пішов у підпілля: служив Літургію по хатах, хрестив, сповідав.</span></li>
+   <li><b>1953</b><span>27 серпня його застрелили на дорозі. Йому було 36 років.</span></li>
+   <li><b>2025</b><span>Церква проголосила його блаженним священномучеником.</span></li>
+  </ol>
+  <p class="end">Його іменем названа наша команда.</p>
+ </article>
+</section>
+</div>
+
 </main>
 
-<!-- 6 · FOOTER -->
+<!-- 7 · FOOTER -->
 <footer>
  <div class="wrap foot">
   <div><span class="name">Молитовник Орос · команда «Орос»</span><p class="aud">Створено для вірних Мукачівської греко-католицької єпархії</p></div>
